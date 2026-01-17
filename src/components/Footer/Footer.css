@@ -1,0 +1,111 @@
+.footer {
+  padding: 40px 0;
+  background-color: var(--bg-main);
+  border-top: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+/* Estilo do Nome/Versão */
+.footer-brand {
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 2px;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulseGlow 2s infinite;
+}
+
+/* Redes Sociais Estilo HUD */
+.footer-socials {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.social-link {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-link:hover {
+  color: var(--accent);
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 5px var(--accent));
+}
+
+/* Copyright */
+.footer-copyright {
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: right;
+  line-height: 1.6;
+}
+
+.footer-dev {
+  opacity: 0.5;
+  color: var(--accent);
+}
+
+/* Linha Decorativa Superior */
+.footer-line {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 15px var(--accent);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .footer-copyright {
+    text-align: center;
+  }
+  
+  .footer-brand {
+    order: 1;
+  }
+  
+  .footer-socials {
+    order: 2;
+  }
+  
+  .footer-copyright {
+    order: 3;
+  }
+}

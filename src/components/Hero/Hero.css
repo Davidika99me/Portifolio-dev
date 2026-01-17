@@ -1,0 +1,188 @@
+.hero {
+  min-height: 100vh;
+  padding-top: 80px;
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  background:
+    radial-gradient(circle at left center,
+      var(--accent-soft), 
+      transparent 60%
+    );
+  background-color: var(--bg-main);
+}
+
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: url('/grid.svg');
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+
+.hero-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+
+.hero-intro {
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.hero-text h1 {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  margin: 0.5rem 0;
+  color: var(--text-main);
+}
+
+.hero-text h2 {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  max-width: 480px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+
+.hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  text-decoration: none; 
+  display: inline-flex;  
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--bg-main);
+  box-shadow: 0 0 30px var(--accent-soft);
+}
+
+.btn.primary:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-main);
+}
+
+.btn.secondary:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+
+.hero-image {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: float 6s ease-in-out infinite;
+}
+
+.image-wrapper {
+  width: 320px;
+  height: 420px; 
+  border-radius: 180px; 
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%; 
+  filter: contrast(1.06) saturate(1.05) brightness(1.02);
+  transform: scale(1.03);
+}
+
+
+.image-glow {
+  position: absolute;
+  width: 360px;
+  height: 480px;
+  background: radial-gradient(
+    circle,
+    var(--accent-glow), 
+    rgba(56, 189, 248, 0.15),
+    transparent 70%
+  );
+  filter: blur(120px);
+  opacity: 0.45;
+  z-index: 1;
+}
+
+
+.floating-icon {
+  position: absolute;
+  font-size: 1.6rem;
+  color: var(--accent);
+  opacity: 0.75;
+  filter: drop-shadow(0 0 6px var(--accent-soft));
+  pointer-events: none;
+}
+
+
+.react { top: 10%; left: -12%; transform-origin: 120px 120px; animation-duration: 8s; }
+.html { top: 75%; left: -8%; transform-origin: 120px -120px; animation-duration: 9.5s; }
+.node { top: 15%; right: -12%; transform-origin: -120px 120px; animation-duration: 10s; }
+.css { top: 70%; right: -8%; transform-origin: -120px -120px; animation-duration: 8.5s; }
+
+.arc-cw { animation: arcCW 8s ease-in-out infinite alternate; }
+.arc-ccw { animation: arcCCW 9s ease-in-out infinite alternate; }
+
+@keyframes arcCW { from { transform: rotate(-25deg); } to { transform: rotate(25deg); } }
+@keyframes arcCCW { from { transform: rotate(25deg); } to { transform: rotate(-25deg); } }
+@keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
+
+
+@media (max-width: 768px) {
+  .hero { padding-top: 100px; overflow: hidden; }
+  .hero-content { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2rem; }
+  .hero-text { order: 1; width: 100%; }
+  .hero-actions { order: 2; display: flex; flex-direction: row; justify-content: center; width: 100%; gap: 0.8rem; }
+  .btn { flex: 1; max-width: 160px; }
+  .hero-image { order: 3; width: 280px; height: 280px; margin-top: 2rem; }
+  .image-wrapper { width: 220px; height: 300px; border-radius: 110px; }
+  .image-glow { width: 200px; height: 200px; filter: blur(60px); }
+  .floating-icon { font-size: 1.4rem; }
+  .react { top: 15%; left: 10%; transform-origin: 80px 80px; }
+  .node { top: 15%; right: 10%; transform-origin: -80px 80px; }
+  .html { top: 65%; left: 12%; transform-origin: 80px -80px; }
+  .css { top: 60%; right: 12%; transform-origin: -80px -80px; }
+}

@@ -1,0 +1,114 @@
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 40px 0;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.title-wrapper {
+  background: var(--accent-soft2);
+  padding: 10px 30px;
+  border-radius: 4px;
+  border-left: 3px solid var(--accent); /* Detalhe lateral da imagem */
+  position: relative;
+}
+
+.title {
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--text-main); /* Integrado */
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.accent-text {
+  color: var(--accent);
+}
+
+/* --- Caminhos de Circuito --- */
+.circuit-path {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 100px;
+}
+
+.circuit-path .line {
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--accent);
+  z-index: 2;
+
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+
+.branch {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  border-left: 2px solid var(--accent);
+  z-index: 1;
+}
+
+.branch-top {
+  top: 15%;
+  border-top: 2px solid var(--accent);
+  transform: skewX(-45deg);
+}
+
+.branch-bottom {
+  bottom: 15%;
+  border-bottom: 2px solid var(--accent);
+  transform: skewX(45deg);
+}
+
+
+.branch::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulseGlow 2s infinite ease-in-out 0.5s; 
+}
+
+
+.left .branch-top { left: 25%; }
+.left .branch-top::after { top: -4px; left: -4px; }
+.left .branch-bottom { left: 45%; }
+.left .branch-bottom::after { bottom: -4px; left: -4px; }
+
+
+.right .branch-top { right: 25%; border-left: none; border-right: 2px solid var(--accent); }
+.right .branch-top::after { top: -4px; right: -4px; }
+.right .branch-bottom { right: 45%; border-left: none; border-right: 2px solid var(--accent); }
+.right .branch-bottom::after { bottom: -4px; right: -4px; }
+
+
+@media (max-width: 1024px) {
+  .circuit-path {
+    display: none; 
+  }
+  
+  .section-header {
+    padding: 20px 0;
+  }
+}
