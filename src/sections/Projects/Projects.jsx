@@ -46,7 +46,7 @@ export function Projects() {
    ],
    technologies: ["React Native", "TypeScript"],
    demoLink: "https://youtube.com/shorts/WOKr-3Ax4Ck?si=wHDwbtcgtxYs6Km_",
-   githubLink: "#"
+   githubLink: "https://github.com/Davidika99me/Acho-Marketplace"
   },
   { 
    id: 3, 
@@ -62,7 +62,7 @@ export function Projects() {
    ],
    technologies: ["React", "Styled Components", "API ViaCep"],
    demoLink: "https://viveiro-sasso.vercel.app/",
-   githubLink: "#"
+   githubLink: "https://github.com/Davidika99me/Projeto_Viveiro_documentation"
   },
   { 
    id: 4, 
