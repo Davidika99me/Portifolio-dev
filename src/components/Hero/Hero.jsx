@@ -7,7 +7,7 @@ import FloatingCubes from '../FloatingCubes/FloatingCubes'
 export function Hero() {
   // Defina suas informações aqui para facilitar a manutenção
   const linkedInUrl = "https://www.linkedin.com/in/david-moreto";
- const whatsappUrl = "https://wa.me/5511999998888?text=Olá%20David,%20vi%20seu%20portfólio%20e%20gostaria%20de%20conversar!";
+ const whatsappUrl = "https://wa.me/5532998827406?text=Olá%20David,%20vi%20seu%20portfólio%20e%20gostaria%20de%20conversar!";
   return (
     <section className="hero">
       <div className="hero-grid" />
